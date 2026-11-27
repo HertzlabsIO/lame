@@ -1,0 +1,20 @@
+--- a/libmp3lame/util.c	2017-09-06 22:33:36.000000000 +0300
++++ b/libmp3lame/util.c	2026-11-27 18:25:01.255539200 +0200
+@@ -34,7 +34,7 @@
+ #include "tables.h"
+ 
+ #define PRECOMPUTE
+-#if defined(__FreeBSD__) && !defined(__alpha__)
++#if defined(__FreeBSD__) && !defined(__alpha__) && !defined(__riscv)
+ # include <machine/floatingpoint.h>
+ #endif
+ 
+@@ -845,7 +845,7 @@
+ 
+ 
+ 
+-#if defined(__FreeBSD__) && !defined(__alpha__)
++#if defined(__FreeBSD__) && !defined(__alpha__) && !defined(__riscv)
+     {
+         /* seet floating point mask to the Linux default */
+         fp_except_t mask;
